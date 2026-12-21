@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fff7e9"><meta name="robots" content="noindex,nofollow"><title>Для моей бусинки ♡</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#ffefe3;color:#472721;font:17px/1.4 ui-rounded,'Trebuchet MS',system-ui,sans-serif;text-align:center}
+main{max-width:490px;margin:auto;min-height:100vh;min-height:100svh;background:#fff8e9;position:relative;overflow:hidden;padding: max(18px,env(safe-area-inset-top)) 22px max(23px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+main:before,main:after{content:"";height:12px;background:radial-gradient(ellipse 12px 10px at 50% 0,#ffb8bf 98%,transparent) 0 0/24px 100%;position:absolute;inset:0 0 auto}
+main:after{top:auto;bottom:0;transform:rotate(180deg)}
+header{display:flex;align-items:center;justify-content:space-between;width:100%;padding:7px 0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:none;background:none;padding:0;font-weight:750;transition:transform .12s}
+button:active{transform:translateY(3px) scale(.97)}
+#sound{border:1.7px solid;border-radius:50%;width:43px;height:43px;display:grid;place-items:center;background:#fffdf5}
+#steps{display:flex;gap:7px}
+section{margin:auto;width:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.1svh,22px);padding:10px 0 17px}
+h1,h2,p{margin:0}
+h1,h2{font-weight:900;letter-spacing:-.045em;line-height:1.08}
+h1{font-size:clamp(23px,7.2vw,34px);transform:rotate(-3deg)}
+h2{font-size:clamp(30px,9vw,42px)}
+b,h2 span{color:#cf314a}
+#name{display:block;width:min(78vw,345px);margin:6px auto 0;overflow:visible}
+.art{width:min(100%,46svh,398px);display:block;overflow:visible}
+#present{width:100%;display:grid;place-items:center}
+.cta,.choice{border:2.4px solid #472721;border-radius:24px;background:#ff6376;box-shadow:0 5px #472721;min-height:60px;font-size:20px;font-weight:850;letter-spacing:-.03em;width:100%;max-width:350px;padding:12px}
+.cta:active,.choice:active{box-shadow:0 2px #472721}
+.choice{min-height:50px;background:#ffd7da;font-size:17px;box-shadow:0 3px #472721}
+p{max-width:340px;text-wrap:balance}
+small{font-size:15px}
+.pop{animation:pop .42s both}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.94)}}
+.bob{animation:bob 2.5s infinite ease-in-out;transform-origin:180px 215px}
+@keyframes bob{50%{transform:translateY(-6px) rotate(2deg)}}
+.twinkle{animation:twinkle 1.6s infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes twinkle{to{transform:scale(.78) rotate(15deg)}}
+.eyes{animation:blink 4s infinite;transform-origin:180px 157px}
+@keyframes blink{45%,49%{transform:scaleY(1)}47%{transform:scaleY(.05)}}
+.mini{width:min(65vw,28svh,270px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:13px}
+#pet{touch-action:none;user-select:none;-webkit-user-select:none;width:100%;display:grid;place-items:center}
+meter{width:85%;height:20px;accent-color:#fa5274}
+.particle{pointer-events:none;position:fixed;z-index:2;animation:fly 1s forwards;color:#fa4765;font-size:26px}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(55deg);opacity:0}}
+.ticket{border:2px dashed #ab4346;background:#ffe1df;border-radius:20px;padding:17px 14px;transform:rotate(-2deg);width:100%;line-height:1.65}
+.ticket strong{display:block;font-size:24px;line-height:1.1;margin:8px 0}
+.letter{font:19px/1.42 Georgia,serif}
+@media(max-height:700px){section{gap:11px}.art:not(.mini){width:41svh}#name{width:65vw;max-width:275px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.particle{display:none}}
+</style>
+<main><header><div id="steps"></div><button id="sound" aria-label="Включить звук"></button></header><section aria-live="polite"></section></main>
+<script>
+const area=document.querySelector('section'), sound=document.querySelector('#sound'),steps=document.querySelector('#steps')
+let music=false,ctx,level=0,extra=0
+function tone(n=0){
+ if(!music)return
+ try{ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume()
+ ;[523,659,784,1046].slice(0,n+1).forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.1;o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.0001,t+.42);o.start(t);o.stop(t+.43)})}catch{}
+}
+function icon(){sound.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3Z"/><path d="'+(music?'M16 8Q20 12 16 16M19 5Q26 12 19 19':'M16 10L21 15M21 10L16 15')+'"/></svg>';sound.setAttribute('aria-label',music?'Выключить звук':'Включить звук')}
+icon();sound.onclick=()=>{music=!music;icon();tone(2)}
+const heart='<path d="M0 6C-24-7-5-19 0-10C6-19 22-7 0 6Z"/>'
+function burst(x=innerWidth/2,y=innerHeight*.66,n=24){
+ for(let i=0;i<n;i++){let e=document.createElement('i');e.className='particle';e.textContent=i%3?'♥':'✦';e.style.cssText='left:'+x+'px;top:'+y+'px;--x:'+(Math.random()-.5)*(n>3?470:110)+'px;--y:-'+(40+Math.random()*(n>3?440:85))+'px;color:'+['#ff536b','#f4ac21','#ec829a'][i%3];document.body.append(e);setTimeout(()=>e.remove(),1050)}
+}
+function cat(box=true,joy=false){return `<svg class="art ${box?'':'mini'}" viewBox="0 0 360 ${box?338:246}" fill="#fffdf6" stroke="#482a22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<defs><g id="star"><path fill="#ffd455" d="M0-18Q2-3 14 0Q2 3 0 18Q-3 3-14 0Q-2-3 0-18Z"/></g></defs>
+<g stroke-width="3"><use href="#star" x="55" y="86" class="twinkle"/><use href="#star" x="302" y="60"/><use href="#star" x="325" y="214" class="twinkle"/>
+<g stroke="none" fill="#ff596e"><g transform="translate(28 161) rotate(-20) scale(1.35)">${heart}</g><g transform="translate(329 129) rotate(18) scale(1.55)">${heart}</g><g transform="translate(228 34) rotate(14)">${heart}</g></g>
+<path fill="none" stroke="#fa7686" stroke-width="6" d="M79 44l-9-12M282 111l9-10M45 240l-10 9"/><path stroke="#74bcb2" stroke-width="6" d="M105 68l12-5M254 61l5-12M20 197l-8-4M337 171l9 5"/><path stroke="#f6b532" stroke-width="8" d="M35 120h.1M319 89h.1M100 23h.1M297 237h.1"/></g>
+${box?'<ellipse cx="180" cy="316" rx="134" ry="14" stroke="none" fill="#f7dcc1"/>':''}
+<g class="bob">
+<path d="M106 219Q55 198 80 136Q72 41 138 100Q177 89 217 99Q287 37 277 137C312 216 239 228 183 227Z"/>
+<path fill="#ffb1ac" stroke="none" d="M91 124Q86 79 119 106ZM237 105Q273 77 265 124Z"/>
+<path fill="#ff879d" d="M121 102L149 21L205 86Q169 107 121 102Z"/>
+<path fill="#ffe392" stroke="none" d="M141 51L163 41L173 53L135 70ZM130 84L182 64L193 77L126 98Z"/>
+<circle cx="149" cy="22" r="14" fill="#ffd057"/>
+<g fill="#ffb5b0" stroke="none"><ellipse cx="115" cy="174" rx="19" ry="11"/><ellipse cx="243" cy="174" rx="19" ry="11"/></g>
+<g class="eyes" fill="#482a22">${joy?'<path fill="none" stroke-width="6" d="M119 158q12-19 24 0M215 158q12-19 24 0"/>':'<ellipse cx="132" cy="157" rx="7" ry="10"/><ellipse cx="226" cy="157" rx="7" ry="10"/><path stroke="white" d="M130 153h1M224 153h1"/>'}</g>
+<path fill="#ff8592" d="M168 170Q178 200 190 170"/><path d="M159 163Q167 177 179 164Q191 177 199 163"/><path fill="#472721" d="M175 160h8l-4 4Z"/>
+<path stroke-width="3" d="M90 160L58 153M89 172L57 177M268 160L299 154M269 173L298 179"/>
+</g>
+${box?`<path fill="#ffa4b8" d="M71 225H290L283 302Q283 315 269 315H92Q78 315 78 302Z"/>
+<path stroke="none" fill="#ef8199" d="M75 239H287L286 259H76Z"/>
+<path stroke="#ffd5d8" stroke-width="9" stroke-dasharray=".1 30" d="M94 271H279M108 296H270"/>
+<rect x="57" y="208" width="246" height="42" rx="9" fill="#ffbdcb"/>
+<path fill="#fa485f" d="M161 210H199V315H161Z"/>
+<path fill="#ff586c" d="M180 229C109 158 98 257 173 237L148 274L169 268L181 237L202 278L216 266L188 236C269 256 239 160 180 229Z"/>
+<rect x="166" y="215" width="29" height="27" rx="10" fill="#ff6976"/>`:''}
+<path d="M82 199C85 180 125 181 123 208C123 232 77 234 82 199ZM237 205C237 178 279 183 279 206C279 231 236 232 237 205Z"/>
+<path stroke-width="2.6" d="M96 221v-8M107 222v-8M252 221v-8M264 221v-8"/>
+</svg>`}
+const btn=(label,action,style='cta')=>'<button class="'+style+'" onclick="'+action+'">'+label+'</button>'
+function page(i,html){
+ steps.innerHTML=[0,1,2,3].map(k=>'<svg width="24" height="24" viewBox="-13 -15 26 26" stroke="#492921" stroke-width="1.8" fill="'+(k<=i?'#ff5a72':'none')+'">'+heart+'</svg>').join('')
+ steps.setAttribute('aria-label','Шаг '+(i+1)+' из 4')
+ area.innerHTML=html;area.classList.remove('pop');void area.offsetWidth;area.classList.add('pop');window.scrollTo(0,0)
+}
+function start(){extra=0;page(0,`<h1>С днём рождения,<svg id="name" role="img" aria-label="Анечка!" viewBox="0 0 330 84"><g stroke="#ee415b" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 72Q22 24 37 10Q44 9 56 72M19 51L51 48M74 30L71 72M102 29L101 72M75 53L100 50M121 55Q156 50 149 35C142 19 115 36 120 58Q126 83 151 66M169 31Q162 62 195 49M197 30L194 73M218 30L216 73M245 29L218 54L245 73M289 38C275 14 249 43 261 65Q273 81 287 58M290 30L289 73M318 13L314 49M312 71L312 72"/></g></svg></h1>
+<button id="present" aria-label="Открыть подарок" onclick="remote()">${cat()}</button>
+<p>Моей самой любимой бусинке<br>от её Данечки ♡</p>
+${btn('Открыть подарок','remote()')}`)}
+function remote(){tone(3);burst();page(1,`<h2>Пульт управления<br><span>Данечкой</span></h2>${cat(false,true)}<p>Одна кнопка — и я весь твой.<br>Чего желает именинница?</p><div class="grid">${['Чухать спинку','Чухать ножку','Обниматься','Валяться'].map((t,i)=>btn(t,'pet('+i+')','choice')).join('')}</div><small>Батарейки в комплекте. Это я.</small>`)}
+let mode=0
+function pet(i){
+ mode=i;level=0;tone(1)
+ let title=['Чухаем спинку','Чухаем ножку','Обнимаемся','Валяемся'][i]
+ page(2,`<h2>${title}</h2><button id="pet" aria-label="Погладить котика">${cat(false)}</button><meter max="100" value="0"></meter><p id="msg">Погладь котика пальцем или потыкай в него, чтобы заполнить шкалу кайфа.</p><div id="next" style="width:100%">${btn('Выбрать другое','remote()','choice')}</div>`)
+ let pad=document.querySelector('#pet'),last=null
+ function add(n,x,y){
+ if(level>=100)return
+ let was=level;level=Math.min(100,level+n)
+ area.querySelector('meter').value=level
+ if(Math.floor(was/10)!==Math.floor(level/10)){burst(x,y,2);tone()}
+ if(level>=35)document.querySelector('#msg').textContent=['Левее… Нет, правее… ВОТ ТУТ!','А теперь вторую. У меня их две вообще-то!','Ещё крепче! Хрустит? Это Данечка.','Данечка, ты куда? Мы ещё не довалялись!'][i]
+ if(level===100){burst();tone(3);pad.innerHTML=cat(false,true);document.querySelector('#msg').innerHTML='<b>Кайф на 100%!</b><br>'+['Данечка, а ты чего остановился?','Обе ножки довольны. Спинка ревнует.','Расцепиться не удалось. Ну и ладно.','Планы на день успешно отменены.'][i];document.querySelector('#next').innerHTML=btn('Забрать сюрприз','finish()')+'<br><br>'+btn('Ещё пять минуточек','again()','link')}
+ }
+ pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);last=e;add(20,e.clientX,e.clientY)}
+ pad.onpointermove=e=>{if(last&&last.pointerId===e.pointerId){let d=Math.hypot(e.clientX-last.clientX,e.clientY-last.clientY);last=e;add(d/4,e.clientX,e.clientY)}}
+ pad.onlostpointercapture=()=>last=null
+ pad.onclick=e=>{if(!e.detail)add(20,innerWidth/2,innerHeight/2)}
+}
+function again(){extra+=5;pet(mode);document.querySelector('#msg').textContent='Продлено на '+extra+' мин. Данечка передаёт, что у него вообще-то тоже есть спинка.'}
+function finish(){tone(3);burst();page(3,`<h2>Анечка, <span>я тебя<br>очень люблю!</span></h2>
+<p class="letter">Ты у меня самая добрая, самая красивая и самая хорошая. Обожаю, когда мы уже вроде бы собрались вставать, а потом обнялись — и всё, куда там вставать.</p>
+<p class="letter">Желаю тебе увидеть все места, о которых ты мечтаешь. А я хочу быть рядом и в самолёте, и под одеялом. И чухать тебе спинку, пока ты не уснёшь.</p>
+<div class="ticket"><small>♡ &nbsp; ТОЛЬКО ДЛЯ АНЕЧКИ &nbsp; ♡</small><strong>Абонемент на Данечку</strong>Спинка, ножки и обнимашки<br>Безлимитно • Навсегда<br><small>Для активации скажи «Дааань…»</small></div>
+<p><b>С днём рождения, бусинка!</b><br>Твой Данечка ♡</p>
+${btn('Зацеловать Данечку','kiss()')}${btn('С самого начала','start()','link')}`)}
+let kisses=0
+function kiss(){tone(2);burst();area.querySelector('.cta').textContent=['Данечка растаял ♡','Ещё один, пожалуйста!','Всё, я твой навечно ♡'][kisses++%3]}
+start()
+</script></html>
